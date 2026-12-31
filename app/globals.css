@@ -64,6 +64,19 @@
   .btn-quiet:hover:not(:disabled) { background: var(--color-raised); border-color: transparent; }
 }
 
+/* Logo: tim đập 60 lần/phút, co bóp khi vệt xanh chạy qua sóng R */
+.logo-3d { color: #ff8a78; text-shadow: 1px 1px 0 #b3392f, 2px 2px 0 #7c2027; padding-right: 2px; }
+.logo-heart { transform-origin: 24px 28px; }
+.logo-sweep { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .logo-heart { animation: logo-beat 1s ease-in-out infinite; }
+  .logo-wave { animation: logo-wave 1s ease-out infinite; }
+  .logo-sweep { stroke-dasharray: 16 100; animation: logo-sweep 1s linear infinite; }
+}
+@keyframes logo-beat { 0%, 44% { transform: scale(1); } 56% { transform: scale(0.88); } 72% { transform: scale(1.05); } 86%, 100% { transform: scale(1); } }
+@keyframes logo-wave { 0% { opacity: 0.25; } 25% { opacity: 1; } 100% { opacity: 0.25; } }
+@keyframes logo-sweep { 0% { opacity: 1; stroke-dashoffset: 16; } 92% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: -100; } }
+
 /* Mục vừa được mở từ Command Palette */
 .flash { animation: flash 2.2s ease-out 1; }
 @keyframes flash { 0%, 35% { box-shadow: 0 0 0 2px var(--color-focus); } 100% { box-shadow: 0 0 0 2px transparent; } }

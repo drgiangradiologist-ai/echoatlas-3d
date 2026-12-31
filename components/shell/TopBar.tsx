@@ -2,32 +2,40 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useApp } from '@/lib/store';
+import { AuthorCard } from './AuthorCard';
+import { Logo } from './Logo';
 import { PatientBar } from './PatientBar';
 
+/** Tác giả ở góc trái, logo ở góc phải. Từ 1360px mọi thứ nằm trên một hàng; hẹp hơn thì thanh số đo xuống hàng hai. */
 export function TopBar() {
   const patch = useApp((s) => s.patch);
   const [mac, setMac] = useState(false);
   useEffect(() => setMac(/Mac|iPhone|iPad/.test(navigator.platform)), []);
   return (
-    <header className="sticky top-0 z-30 flex flex-wrap items-center gap-x-3 border-b border-line bg-panel px-3 lg:static lg:flex-nowrap">
-      <button type="button" className="btn btn-quiet -ml-1 px-2 xl:hidden" onClick={() => patch({ navOpen: true })}>
+    <header className="sticky top-0 z-30 flex flex-wrap items-center gap-x-3 border-b border-line bg-panel px-3 max-md:gap-x-2 lg:static min-[1360px]:flex-nowrap">
+      <button type="button" className="btn btn-quiet order-1 -ml-1 px-2 xl:hidden" onClick={() => patch({ navOpen: true })}>
         <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" strokeWidth="1.6" /></svg>
-        <span className="max-sm:sr-only">Mục lục</span>
+        <span className="max-lg:sr-only">Mục lục</span>
       </button>
-      <Link href="/" className="font-display text-lg font-semibold whitespace-nowrap no-underline">EchoAtlas 3D</Link>
+      <div className="order-2 min-w-0 max-md:flex-1"><AuthorCard /></div>
       <button
         type="button"
         onClick={() => patch({ paletteOpen: true })}
         aria-label="Tìm kiếm"
-        className="my-2 ml-auto flex min-h-10 min-w-0 flex-1 items-center gap-2 rounded-md border border-edge bg-well px-3 text-left text-sm text-muted hover:border-muted lg:ml-2 lg:max-w-md"
+        className="order-3 my-2 flex min-h-10 min-w-0 items-center gap-2 rounded-md border border-edge bg-well px-3 text-left text-sm text-muted hover:border-muted max-md:order-6 pointer-coarse:min-h-11 md:flex-1 min-[1360px]:max-w-md"
       >
         <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden className="shrink-0"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="m11 11 4 4" stroke="currentColor" strokeWidth="1.6" /></svg>
-        <span className="truncate">Tìm chủ đề, thông số, công thức</span>
-        <kbd className="num ml-auto shrink-0 text-[13px] pointer-coarse:hidden max-sm:hidden">{mac ? '⌘K' : 'Ctrl K'}</kbd>
+        <span className="md:hidden">Tìm</span>
+        <span className="truncate max-md:hidden min-[1360px]:max-2xl:hidden">Tìm chủ đề, thông số, công thức</span>
+        <span className="hidden min-[1360px]:max-2xl:inline">Tìm kiếm</span>
+        <kbd className="num ml-auto shrink-0 text-[13px] pointer-coarse:hidden max-md:hidden">{mac ? '⌘K' : 'Ctrl K'}</kbd>
       </button>
-      <div className="-mx-3 w-[calc(100%+24px)] overflow-x-auto border-t border-line px-3 lg:mx-0 lg:ml-auto lg:w-auto lg:border-0 lg:px-0">
+      {/* ngắt hàng */}
+      <div aria-hidden className="order-5 -mx-3 w-[calc(100%+24px)] border-t border-line min-[1360px]:hidden" />
+      <div className="order-6 min-w-0 flex-1 overflow-x-auto min-[1360px]:order-3 min-[1360px]:ml-auto min-[1360px]:flex-none">
         <PatientBar />
       </div>
+      <Link href="/" aria-label="EchoAtlas 3D, về trang đầu" className="order-4 my-1 ml-auto no-underline min-[1360px]:ml-1"><Logo /></Link>
     </header>
   );
 }

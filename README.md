@@ -33,7 +33,7 @@ Trang GitHub Pages ai cũng mở được, kể cả khi kho riêng tư. Không 
 
 ## Tác giả, mã QR và logo
 
-Tên, chức danh, nơi làm việc ở góc trên trái nằm trong `data/author.ts`. Đổi mã QR thì thay file `assets/author-qr.jpg`, rồi quét thử bằng ứng dụng ngân hàng trước khi đẩy lên. Logo là SVG trong `components/shell/Logo.tsx`; biểu tượng trên tab trình duyệt là `app/icon.svg`.
+Tên, chức danh, nơi làm việc ở góc trên phải nằm trong `data/author.ts`. Đổi mã QR thì thay file `assets/author-qr.jpg`, rồi quét thử bằng ứng dụng ngân hàng trước khi đẩy lên. Logo là SVG trong `components/shell/Logo.tsx`; biểu tượng trên tab trình duyệt là `app/icon.svg`.
 
 ## Cấu trúc
 

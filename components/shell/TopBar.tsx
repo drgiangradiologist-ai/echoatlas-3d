@@ -6,7 +6,7 @@ import { AuthorCard } from './AuthorCard';
 import { Logo } from './Logo';
 import { PatientBar } from './PatientBar';
 
-/** Tác giả ở góc trái, logo ở góc phải. Từ 1360px mọi thứ nằm trên một hàng; hẹp hơn thì thanh số đo xuống hàng hai. */
+/** Logo ở góc trái, tác giả ở góc phải. Từ 1360px mọi thứ nằm trên một hàng; hẹp hơn thì thanh số đo xuống hàng hai. */
 export function TopBar() {
   const patch = useApp((s) => s.patch);
   const [mac, setMac] = useState(false);
@@ -17,7 +17,7 @@ export function TopBar() {
         <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" strokeWidth="1.6" /></svg>
         <span className="max-lg:sr-only">Mục lục</span>
       </button>
-      <div className="order-2 min-w-0 max-md:flex-1"><AuthorCard /></div>
+      <Link href="/" aria-label="EchoAtlas 3D, về trang đầu" className="order-2 my-1 no-underline max-md:-ml-1"><Logo /></Link>
       <button
         type="button"
         onClick={() => patch({ paletteOpen: true })}
@@ -28,14 +28,14 @@ export function TopBar() {
         <span className="md:hidden">Tìm</span>
         <span className="truncate max-md:hidden min-[1360px]:max-2xl:hidden">Tìm chủ đề, thông số, công thức</span>
         <span className="hidden min-[1360px]:max-2xl:inline">Tìm kiếm</span>
-        <kbd className="num ml-auto shrink-0 text-[13px] pointer-coarse:hidden max-md:hidden">{mac ? '⌘K' : 'Ctrl K'}</kbd>
+        <kbd className="num ml-auto shrink-0 text-[13px] pointer-coarse:hidden max-md:hidden min-[1360px]:max-[1440px]:hidden">{mac ? '⌘K' : 'Ctrl K'}</kbd>
       </button>
       {/* ngắt hàng */}
       <div aria-hidden className="order-5 -mx-3 w-[calc(100%+24px)] border-t border-line min-[1360px]:hidden" />
       <div className="order-6 min-w-0 flex-1 overflow-x-auto min-[1360px]:order-3 min-[1360px]:ml-auto min-[1360px]:flex-none">
         <PatientBar />
       </div>
-      <Link href="/" aria-label="EchoAtlas 3D, về trang đầu" className="order-4 my-1 ml-auto no-underline min-[1360px]:ml-1"><Logo /></Link>
+      <div className="order-4 flex min-w-0 justify-end max-md:flex-1 min-[1360px]:border-l min-[1360px]:border-line min-[1360px]:pl-3"><AuthorCard /></div>
     </header>
   );
 }

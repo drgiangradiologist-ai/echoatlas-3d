@@ -1,6 +1,6 @@
 import qr from '@/assets/author-qr.jpg';
 
-/** Thông tin tác giả ở góc trên trái. Đổi mã QR: thay file assets/author-qr.jpg. */
+/** Thông tin tác giả ở góc trên phải. Đổi mã QR: thay file assets/author-qr.jpg. */
 export const AUTHOR = {
   name: 'Dr. Trần Văn Giang',
   role: 'Radiologist',

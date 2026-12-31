@@ -3,14 +3,14 @@ import { useState } from 'react';
 import { AUTHOR } from '@/data/author';
 import { Dialog } from '../ui/Dialog';
 
-const Cup = ({ size = 22 }: { size?: number }) => (
+const Cup = ({ size }: { size: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
     <path d="M4 10h13v5.5A4.5 4.5 0 0 1 12.5 20h-4A4.5 4.5 0 0 1 4 15.5ZM17 11.5h1.3a2.7 2.7 0 0 1 0 5.4H17" />
     <path d="M8 7c-1-1.2 1-2 0-3.5M12.5 7c-1-1.2 1-2 0-3.5" />
   </svg>
 );
 
-/** Góc trên trái: tác giả, web miễn phí, và mã QR để mời cà phê. Mã chỉ mở khi bấm, vì ở cỡ thanh đầu trang thì không quét được. */
+/** Góc trên phải: tác giả, web miễn phí, và mã QR để mời cà phê. Mã chỉ mở khi bấm, vì ở cỡ thanh đầu trang thì không quét được. */
 export function AuthorCard() {
   const [open, setOpen] = useState(false);
   const show = () => setOpen(true);
@@ -31,14 +31,14 @@ export function AuthorCard() {
           Mời cà phê
         </button>
       </div>
-      <button type="button" onClick={show} onPointerEnter={warm} onFocus={warm} aria-haspopup="dialog" className="flex min-h-11 min-w-0 items-center gap-1.5 text-left leading-tight md:hidden">
-        <Cup />
+      <button type="button" onClick={show} onPointerEnter={warm} onFocus={warm} aria-haspopup="dialog" className="flex min-h-11 min-w-0 items-center gap-1 text-left leading-tight md:hidden">
+        <Cup size={18} />
         <span className="min-w-0">
           <span className="block truncate text-[13px] font-semibold">{AUTHOR.name}</span>
           <span className="block truncate text-xs text-muted">Mời cà phê</span>
         </span>
       </button>
-      <Dialog open={open} onClose={() => setOpen(false)} title={AUTHOR.name} className="w-[min(380px,calc(100vw-24px))]! md:mt-15! md:ml-3!">
+      <Dialog open={open} onClose={() => setOpen(false)} title={AUTHOR.name} className="w-[min(380px,calc(100vw-24px))]! md:mt-15! md:mr-3!">
         <p>{AUTHOR.role}, {AUTHOR.place}</p>
         <p className="mt-2 text-sm text-muted">Web miễn phí cho mọi người dùng. Nếu thấy hữu ích, bạn có thể mời tác giả một ly cà phê.</p>
         {/* eslint-disable-next-line @next/next/no-img-element */}
